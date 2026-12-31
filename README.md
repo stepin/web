@@ -44,6 +44,12 @@ You can change this by setting the `SIGNALING_URL` environment variable during `
 
 To be fully self-hosted, you can also deploy your own [signaling server](https://github.com/localsend/localsend/tree/main/server).
 
+Set the optional `STUN_URL` at build time to let browsers discover their public address through your STUN server. Both sender and receiver use this setting. If omitted, the browser uses local candidates only. No TURN relay is configured.
+
+```bash
+SIGNALING_URL=wss://send.example.org/v1/ws STUN_URL=stun:send.example.org:3478 pnpm run generate
+```
+
 ## Contributing
 
 ### Adding a new language

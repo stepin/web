@@ -17,6 +17,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
+      stunUrl: process.env.STUN_URL?.trim() ?? "",
       signalingUrl:
         process.env.SIGNALING_URL ?? "wss://public.localsend.org/v1/ws",
     },

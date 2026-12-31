@@ -6,10 +6,12 @@
     },
     "connecting": "Kapcsolódás...",
     "webCryptoNotSupported": "A böngésződ nem támogatja a LocalSendet, mert a Web Crypto API szükséges hozzá.",
-    "empty": {
-      "title": "Nyisd meg a LocalSendet egy másik eszközön is.",
-      "deviceHint": "Nyisd meg ezt az oldalt egy másik böngészőben. A natív alkalmazás támogatása egy későbbi verzióban érkezik.",
-      "lanHint": "Csak a jelen hálózaton lévő eszközök láthatóak."
+    "transfer": {
+      "open": "Nyisd meg ezt az oldalt egy másik eszközön",
+      "network": "Csatlakoztasd mindkét eszközt ugyanahhoz a hálózathoz, például az otthoni Wi-Fihez.",
+      "choose": "Válassz eszközt, majd jelöld ki a küldendő fájlokat",
+      "direct": "A fájlok közvetlenül jutnak el a másik eszközre",
+      "explanation": "A szerver segít az eszközöknek megtalálni egymást és kapcsolódni. A fájlok nem haladnak át a szerveren."
     },
     "you": "A neved:",
     "pin": {

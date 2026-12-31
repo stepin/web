@@ -20,8 +20,6 @@ import { SessionLifetime } from "~/utils/sessionLifetime";
 
 export const protocolVersion = "2.3";
 
-export const defaultStun = ["stun:stun.l.google.com:19302"];
-
 export type SendFilesOptions = {
   signaling: SignalingConnection;
   stunServers: string[];

@@ -6,10 +6,12 @@
     },
     "connecting": "Connecting...",
     "webCryptoNotSupported": "Your browser does not support LocalSend: Web Crypto API is required.",
-    "empty": {
-      "title": "Open LocalSend on another device.",
-      "deviceHint": "Open this site in another browser. Support for the native app will be added in a future version.",
-      "lanHint": "Only devices in the same network are shown."
+    "transfer": {
+      "open": "Open this site on another device",
+      "network": "Connect both devices to the same network, such as your home Wi-Fi.",
+      "choose": "Choose a device, then select the files to send",
+      "direct": "Files go directly between devices",
+      "explanation": "The server helps your devices find each other and connect. Your files never pass through the server."
     },
     "you": "You are:",
     "pin": {

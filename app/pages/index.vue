@@ -1,5 +1,5 @@
 <template>
-  <div class="dark:text-white flex flex-col h-screen">
+  <div class="dark:text-white flex flex-col min-h-screen">
     <div class="flex mt-2">
       <img
         src="/apple-touch-icon.png"
@@ -51,26 +51,48 @@
       </h3>
     </div>
 
-    <div
-      v-else-if="store.peers.length === 0"
-      class="flex-1 flex flex-col items-center justify-center text-center px-2"
+    <main
+      v-else
+      class="flex flex-1 flex-col items-center justify-center px-5 py-6 text-center"
     >
-      <h3 class="text-3xl">{{ t("index.empty.title") }}</h3>
-      <h3 class="mt-2">{{ t("index.empty.deviceHint") }}</h3>
-      <h3>{{ t("index.empty.lanHint") }}</h3>
-    </div>
-
-    <div v-else class="flex justify-center px-4">
-      <div class="w-96">
+      <Icon
+        v-if="!store.peers.length"
+        name="material-symbols:devices-outline-rounded"
+        class="mb-4 size-14 text-teal-700 dark:text-teal-300"
+        aria-hidden="true"
+      />
+      <h2 class="max-w-lg text-balance text-2xl font-semibold sm:text-3xl">
+        {{
+          store.peers.length
+            ? t("index.transfer.choose")
+            : t("index.transfer.open")
+        }}
+      </h2>
+      <p v-if="!store.peers.length" class="mt-3 max-w-md text-balance">
+        {{ t("index.transfer.network") }}
+      </p>
+      <div v-else class="mt-5 w-full max-w-sm space-y-3 text-start">
         <PeerCard
           v-for="peer in store.peers"
           :key="peer.id"
           :peer="peer"
-          class="mb-4"
           @click="selectPeer(peer.id)"
         />
       </div>
-    </div>
+
+      <div
+        class="mt-8 max-w-md border-t border-gray-300 pt-5 dark:border-gray-700"
+      >
+        <h3 class="font-semibold text-teal-800 dark:text-teal-300">
+          {{ t("index.transfer.direct") }}
+        </h3>
+        <p
+          class="mt-1 text-pretty text-sm leading-6 text-gray-700 dark:text-gray-300"
+        >
+          {{ t("index.transfer.explanation") }}
+        </p>
+      </div>
+    </main>
 
     <SessionDialog />
   </div>
@@ -205,6 +227,7 @@ onMounted(async () => {
 
   await setupConnection({
     url: runtimeConfig.public.signalingUrl,
+    stunUrl: runtimeConfig.public.stunUrl,
     info,
     onPin: async () => {
       return prompt(t("index.enterPin"));

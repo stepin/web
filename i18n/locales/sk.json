@@ -6,10 +6,12 @@
     },
     "connecting": "Pripája sa...",
     "webCryptoNotSupported": "Váš prehliadač nepodporuje LocalSend: vyžaduje sa Web Crypto API.",
-    "empty": {
-      "title": "Otvorte LocalSend na druhom zariadení.",
-      "deviceHint": "Otvorte túto stránku v inom prehliadači. Podpora natívnej aplikácie bude pridaná v budúcej verzii.",
-      "lanHint": "Zobrazia sa len zariadenia v tej istej sieti."
+    "transfer": {
+      "open": "Otvorte túto stránku na druhom zariadení",
+      "network": "Pripojte obe zariadenia k rovnakej sieti, napríklad k domácej Wi-Fi.",
+      "choose": "Vyberte zariadenie a potom súbory na odoslanie",
+      "direct": "Súbory sa prenášajú priamo",
+      "explanation": "Server pomáha zariadeniam nájsť sa a nadviazať spojenie. Súbory cez server neprechádzajú."
     },
     "you": "Ste:",
     "pin": {

@@ -6,7 +6,6 @@ import type {
 } from "~/services/signaling";
 import { SignalingConnection } from "~/services/signaling";
 import {
-  defaultStun,
   type FileDto,
   type FileProgress,
   receiveFiles,
@@ -45,6 +44,9 @@ export const store = reactive({
   /// PIN code used before receiving or sending files
   pin: null as string | null,
 
+  // Shared by both incoming and outgoing WebRTC connections.
+  stunServers: [] as string[],
+
   // Signaling connection to the server
   signaling: null as SignalingConnection | null,
 
@@ -65,13 +67,16 @@ export const store = reactive({
 
 export async function setupConnection({
   url,
+  stunUrl,
   info,
   onPin,
 }: {
   url: string;
+  stunUrl: string;
   info: ClientInfoWithoutId;
   onPin: () => Promise<string | null>;
 }) {
+  store.stunServers = stunUrl ? [stunUrl] : [];
   store._proposingClient = info;
   store._onPin = onPin;
   if (!store._loopStarted) {
@@ -189,7 +194,7 @@ export async function startSendSession({
   try {
     await sendFiles({
       signaling: store.signaling as SignalingConnection,
-      stunServers: defaultStun,
+      stunServers: store.stunServers,
       fileDtoList: fileDtoList,
       fileMap: fileMap,
       targetId: targetId,
@@ -246,7 +251,7 @@ export async function acceptOffer({
   try {
     await receiveFiles({
       signaling: store.signaling as SignalingConnection,
-      stunServers: defaultStun,
+      stunServers: store.stunServers,
       offer: offer,
       signingKey: store.key!,
       pin: store.pin ? { pin: store.pin, maxTries: PIN_MAX_TRIES } : undefined,

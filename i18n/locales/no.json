@@ -6,10 +6,12 @@
     },
     "connecting": "Kobler til...",
     "webCryptoNotSupported": "Browserversionen din støtter ikke LocalSend: Web Crypto API er nødvendig.",
-    "empty": {
-      "title": "Åpne LocalSend på en annen enhet.",
-      "deviceHint": "Åpne denne siden i en annen nettleser. Støtte for den native appen kommer i en fremtidig versjon.",
-      "lanHint": "Kun enheter i samme nettverk vises."
+    "transfer": {
+      "open": "Åpne denne nettsiden på en annen enhet",
+      "network": "Koble begge enhetene til samme nettverk, for eksempel det trådløse nettet hjemme.",
+      "choose": "Velg en enhet og deretter filene du vil sende",
+      "direct": "Filene overføres direkte",
+      "explanation": "Serveren hjelper enhetene med å finne hverandre og koble seg sammen. Filene går ikke via serveren."
     },
     "you": "Du er:",
     "pin": {
