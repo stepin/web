@@ -11,9 +11,9 @@ import {
   sendDelimiter,
 } from "~/utils/dataChannel";
 import { type OutgoingFile, sendFileList } from "~/utils/fileSender";
-import pako from "pako";
 import { saveFileFromBytes } from "~/utils/fileSaver";
 import { generateNonce, validateNonce } from "~/utils/nonce";
+import { decodeSdp, encodeSdp } from "~/utils/sdp";
 import { generateClientTokenFromNonce } from "~/services/crypto";
 import { waitICEGathering } from "~/utils/iceGathering";
 import { SessionLifetime } from "~/utils/sessionLifetime";
@@ -91,7 +91,7 @@ async function sendFilesInSession(
     type: "OFFER",
     sessionId: sessionId,
     target: targetId,
-    sdp: encodeSdp(localSdp),
+    sdp: await encodeSdp(localSdp),
   });
 
   console.log("Waiting for answer...");
@@ -99,7 +99,7 @@ async function sendFilesInSession(
   const answer = await session.until(
     signaling.waitForAnswer(sessionId, targetId),
   );
-  const answerSdp = decodeSdp(answer.sdp);
+  const answerSdp = await decodeSdp(answer.sdp);
 
   console.log("Received answer SDP: ", answerSdp);
 
@@ -333,7 +333,8 @@ async function receiveFilesInSession(
   }: ReceiveFilesOptions,
 ) {
   console.log("Accepting offer from:", offer.peer.id);
-  console.log("Remote SDP: ", decodeSdp(offer.sdp));
+  const remoteSdp = await decodeSdp(offer.sdp);
+  console.log("Remote SDP: ", remoteSdp);
 
   const peerConnection = await createPeerConnection(stunServers, session);
 
@@ -345,7 +346,7 @@ async function receiveFilesInSession(
 
   await peerConnection.setRemoteDescription({
     type: "offer",
-    sdp: decodeSdp(offer.sdp),
+    sdp: remoteSdp,
   });
 
   console.log("Creating answer...");
@@ -360,7 +361,7 @@ async function receiveFilesInSession(
     type: "ANSWER",
     sessionId: offer.sessionId,
     target: offer.peer.id,
-    sdp: encodeSdp(localSdp),
+    sdp: await encodeSdp(localSdp),
   });
 
   console.log("Waiting for data channel...");
@@ -758,23 +759,6 @@ type RTCSendFileResponse = {
   success: boolean;
   error?: string;
 };
-
-function encodeSdp(s: string): string {
-  const data = new TextEncoder().encode(s);
-  const compressed = pako.deflate(data);
-  return encodeBase64(compressed);
-}
-
-function decodeSdp(s: string): string {
-  const compressed = decodeBase64(s);
-  const decompressed = pako.inflate(compressed);
-
-  if (!decompressed) {
-    throw new Error("Decompression failed.");
-  }
-
-  return new TextDecoder().decode(decompressed);
-}
 
 async function receiveNonce(
   dataChannelStream: StreamController<string | ArrayBuffer>,
