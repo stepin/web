@@ -22,7 +22,8 @@
       "total": "Toplam:",
       "files": "Dosyalar:",
       "titleSending": "Dosyalar gönderiliyor...",
-      "titleReceiving": "Dosyalar alınıyor..."
+      "titleReceiving": "Dosyalar alınıyor...",
+      "cancel": "İptal"
     }
   }
 }

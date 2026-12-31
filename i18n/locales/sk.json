@@ -22,7 +22,8 @@
       "total": "Celkom:",
       "files": "Súbory:",
       "titleSending": "Odosielanie súborov...",
-      "titleReceiving": "Prijímanie súborov..."
+      "titleReceiving": "Prijímanie súborov...",
+      "cancel": "Zrušiť"
     }
   }
 }

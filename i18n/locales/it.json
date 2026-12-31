@@ -22,7 +22,8 @@
       "total": "Totale:",
       "files": "File:",
       "titleSending": "Invio file in corso...",
-      "titleReceiving": "Ricezione file in corso..."
+      "titleReceiving": "Ricezione file in corso...",
+      "cancel": "Annulla"
     }
   }
 }

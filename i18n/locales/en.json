@@ -22,7 +22,8 @@
       "total": "Total:",
       "files": "Files:",
       "titleSending": "Sending files...",
-      "titleReceiving": "Receiving files..."
+      "titleReceiving": "Receiving files...",
+      "cancel": "Cancel"
     }
   }
 }

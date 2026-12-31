@@ -22,7 +22,8 @@
       "total": "Total:",
       "files": "Arquivos:",
       "titleSending": "Enviando arquivos...",
-      "titleReceiving": "Recebendo arquivos..."
+      "titleReceiving": "Recebendo arquivos...",
+      "cancel": "Cancelar"
     }
   }
 }
